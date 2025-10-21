@@ -1,21 +1,21 @@
-"use client"
+"use client";
 
-import Link from "next/link"
-import { useState } from "react"
-import { usePathname } from "next/navigation"
-import { ModeToggle } from "@/components/mode-toggle"
-import { Button } from "@/components/ui/button"
-import { Menu, X, Radar } from "lucide-react"
+import Link from "next/link";
+import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { ModeToggle } from "@/components/mode-toggle";
+import { Button } from "@/components/ui/button";
+import { Menu, X, Radar } from "lucide-react";
 
 export function Navbar() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const pathname = usePathname()
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   const routes = [
     { href: "/", label: "Home" },
     { href: "/about", label: "About Us" },
     { href: "/contact", label: "Contact" },
-  ]
+  ];
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -24,7 +24,8 @@ export function Navbar() {
           <Link href="/" className="flex items-center space-x-2">
             <Radar className="h-6 w-6 text-purple-500" />
             <span className="font-space font-bold text-xl">
-              <span className="gradient-text">Tech</span>fest<span className="gradient-text">Radar</span>
+              <span className="gradient-text">Tech</span>fest
+              <span className="gradient-text">Radar</span>
             </span>
           </Link>
         </div>
@@ -36,7 +37,9 @@ export function Navbar() {
                 key={route.href}
                 href={route.href}
                 className={`text-sm font-medium transition-colors hover:text-primary ${
-                  pathname === route.href ? "text-foreground" : "text-muted-foreground"
+                  pathname === route.href
+                    ? "text-foreground"
+                    : "text-muted-foreground"
                 }`}
               >
                 {route.label}
@@ -46,9 +49,17 @@ export function Navbar() {
 
           <div className="flex items-center space-x-4">
             <ModeToggle />
-            <Button className="hidden md:flex">Sign In</Button>
-            <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            <Button
+              variant="ghost"
+              size="icon"
+              className="md:hidden"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+              {isMenuOpen ? (
+                <X className="h-6 w-6" />
+              ) : (
+                <Menu className="h-6 w-6" />
+              )}
             </Button>
           </div>
         </div>
@@ -62,17 +73,18 @@ export function Navbar() {
                 key={route.href}
                 href={route.href}
                 className={`text-sm font-medium transition-colors hover:text-primary ${
-                  pathname === route.href ? "text-foreground" : "text-muted-foreground"
+                  pathname === route.href
+                    ? "text-foreground"
+                    : "text-muted-foreground"
                 }`}
                 onClick={() => setIsMenuOpen(false)}
               >
                 {route.label}
               </Link>
             ))}
-            <Button className="w-full">Sign In</Button>
           </nav>
         </div>
       )}
     </header>
-  )
+  );
 }
